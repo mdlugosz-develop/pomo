@@ -26,7 +26,7 @@ export default function TasksPage() {
           "@type": "WebPage",
           "name": "Task Management with Pomodoro Technique",
           "description": "Manage your tasks efficiently with PomoTime using the Pomodoro technique.",
-          "url": "https://pomotime.io/tasks"
+          "url": "https://www.pomotime.io/tasks"
         })
       }} />
 

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About the Pomodoro Technique | PomoTime",
     description: "Learn about the Pomodoro Technique, a time management method that uses timed intervals of work and breaks to improve productivity and focus.",
-    url: "https://pomotime.io/about",
+    url: "https://www.pomotime.io/about",
     type: "article",
   }
 };
