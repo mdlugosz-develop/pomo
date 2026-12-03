@@ -11,7 +11,7 @@ export default function AboutPage() {
           "@type": "Article",
           "headline": "The Pomodoro Technique: Boost Your Productivity",
           "description": "Learn about the Pomodoro Technique, a time management method that uses timed intervals of work and breaks to improve productivity and focus.",
-          "image": "https://pomotime.io/images/logo.png",
+          "image": "https://www.pomotime.io/images/logo.png",
           "author": {
             "@type": "Organization",
             "name": "PomoTime"
@@ -21,14 +21,14 @@ export default function AboutPage() {
             "name": "PomoTime",
             "logo": {
               "@type": "ImageObject",
-              "url": "https://pomotime.io/images/logo.png"
+              "url": "https://www.pomotime.io/images/logo.png"
             }
           },
           "datePublished": "2023-12-24",
           "dateModified": "2023-12-24",
           "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https://pomotime.io/about"
+            "@id": "https://www.pomotime.io/about"
           }
         })
       }} />

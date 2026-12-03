@@ -61,16 +61,16 @@ export function Sidebar() {
         aria-label="Application navigation"
       >
         <div className="flex items-center gap-2 mb-6">
-          <Link href="/" onClick={handleLinkClick}>
+          <Link href="/" onClick={handleLinkClick} aria-label="PomoTime home">
             <Image 
               src="/images/logo.png"
-              alt="PomoTime Logo"
+              alt=""
               width={35}
               height={35}
               priority
             />
           </Link>
-          <h1 className="font-medium">PomoTime</h1>
+          <span className="font-medium">PomoTime</span>
         </div>
         
         <nav className="space-y-2 mb-6" aria-label="Main Navigation">

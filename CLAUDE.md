@@ -21,7 +21,7 @@ There is no test suite, and no environment variables are required.
 
 **Client-only app.** Nearly everything is a `'use client'` component. There are no API routes, server actions, database or middleware.
 
-**Global layout and providers** (`app/layout.tsx`): every page renders inside `TimerProvider → WorkspaceProvider → GlobalLoader`. The layout also holds a persistent `Sidebar` (navigation, workspace list and mini timer), the page content in `<main>`, and a persistent `TaskPanel` (the tasks of the selected workspace). Because these sit in the layout, the timer and task state survive route changes.
+**Global layout and providers** (`app/layout.tsx`): every page renders inside `TimerProvider → WorkspaceProvider`. Nothing blocks rendering on the `localStorage` load, so the server HTML contains real page content (needed for SEO). The layout also holds a persistent `Sidebar` (navigation, workspace list and mini timer), the page content in `<main>`, and a persistent `TaskPanel` (the tasks of the selected workspace). Because these sit in the layout, the timer and task state survive route changes.
 
 **Persistence** (`lib/local-store.ts`): typed load and save helpers for the `localStorage` keys `pomo_workspaces`, `pomo_tasks` and `pomo_current_workspace`. Every storage access is wrapped in try/catch and falls back to empty data. `loadAndMigrate()` runs once when the app starts:
 - it guarantees at least one workspace exists ("Personal")

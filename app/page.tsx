@@ -20,7 +20,7 @@ export default function Home() {
           },
           "operatingSystem": "Any",
           "description": "A Pomodoro timer application that helps users manage tasks efficiently with focused work sessions and scheduled breaks.",
-          "url": "https://pomotime.io"
+          "url": "https://www.pomotime.io"
         })
       }} />
 

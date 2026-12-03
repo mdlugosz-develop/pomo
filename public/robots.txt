@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://pomotime.io/sitemap.xml 
+Sitemap: https://www.pomotime.io/sitemap.xml 
