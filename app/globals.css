@@ -39,6 +39,8 @@ body {
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
+    --timer-focus: 214 85% 60%;
+    --timer-break: 152 50% 45%;
   }
   /* Dark mode: a soft, low-glare slate-blue palette rather than pure black and white,
      so long focus sessions are easier on the eyes. */
@@ -67,6 +69,8 @@ body {
     --chart-3: 30 55% 62%;
     --chart-4: 270 35% 68%;
     --chart-5: 340 40% 65%;
+    --timer-focus: 214 45% 62%;
+    --timer-break: 152 30% 52%;
   }
 }
 
@@ -140,5 +144,65 @@ main {
   textarea {
     font-size: 16px; /* Prevents iOS zoom on focus */
     min-height: 2.5rem;
+  }
+}
+
+/* Timer progress pill (components/timer-countdown.tsx) */
+.timer-pill {
+  --timer-tint: var(--timer-focus);
+}
+.timer-pill-break {
+  --timer-tint: var(--timer-break);
+}
+.timer-fill {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--timer-tint) / 0.10),
+    hsl(var(--timer-tint) / 0.22)
+  );
+  transition: width 1s linear, background 600ms ease;
+}
+/* When paused or reset, ease back rather than crawling linearly */
+.timer-pill:not(.timer-pill-running) .timer-fill {
+  transition: width 600ms ease-out, background 600ms ease;
+}
+.timer-wave {
+  fill: hsl(var(--timer-tint) / 0.22);
+  transition: fill 600ms ease;
+}
+.timer-shimmer {
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--timer-tint) / 0.08) 50%,
+    transparent 100%
+  );
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  transition: opacity 600ms ease;
+}
+.timer-pill-running .timer-wave {
+  animation: timer-wave-drift 14s linear infinite;
+}
+.timer-pill-running .timer-shimmer {
+  opacity: 1;
+  animation: timer-shimmer-sweep 18s ease-in-out infinite;
+}
+@keyframes timer-wave-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+@keyframes timer-shimmer-sweep {
+  from { background-position: -100% 0; }
+  to { background-position: 200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timer-pill-running .timer-wave,
+  .timer-pill-running .timer-shimmer {
+    animation: none;
+  }
+  .timer-shimmer {
+    display: none;
   }
 }
