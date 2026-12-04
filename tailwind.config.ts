@@ -12,10 +12,14 @@ const config: Config = {
     screens: {
       'xs': '480px',
       'sm': '640px',
-      'md': '768px',
+      // A phone turned sideways is wide but short: keep it on the mobile layout.
+      // Keep in step with the media queries in app/globals.css and components/app-shell.tsx.
+      'md': { raw: '(min-width: 768px) and (min-height: 501px)' },
       'lg': '1024px',
       'xl': '1280px',
       '2xl': '1536px',
+      // Phone in landscape: the dashboard timer goes full screen (components/timer-display.tsx)
+      'phone-landscape': { raw: '(orientation: landscape) and (max-height: 500px)' },
     },
   	extend: {
   		colors: {

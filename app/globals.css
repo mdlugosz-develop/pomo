@@ -110,8 +110,8 @@ main {
   scrollbar-width: none;  /* Firefox */
 }
 
-/* Mobile responsive styles */
-@media (max-width: 767px) {
+/* Mobile: narrow screens, and phones in landscape (see the md screen in tailwind.config.ts) */
+@media (max-width: 767px), (max-height: 500px) {
   /* On mobile the page scrolls normally under the sticky header (components/mobile-header.tsx) */
   main {
     max-height: none;
@@ -204,5 +204,13 @@ main {
   }
   .timer-shimmer {
     display: none;
+  }
+}
+
+/* Phone in landscape on the dashboard: the timer covers the screen, so stop the page behind it scrolling */
+@media (orientation: landscape) and (max-height: 500px) {
+  html:has(.timer-focus-view),
+  html:has(.timer-focus-view) body {
+    overflow: hidden;
   }
 }

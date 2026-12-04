@@ -42,7 +42,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   // Drawers don't exist on desktop; drop the open state if the window widens
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 768px)')
+    const media = window.matchMedia('(min-width: 768px) and (min-height: 501px)')
     const onChange = () => {
       if (media.matches) setPanel(null)
     }
