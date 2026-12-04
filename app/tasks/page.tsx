@@ -33,21 +33,21 @@ export default function TasksPage() {
                 <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
                   {/* Active Tasks */}
                   <div>
-                    <h3 className="text-sm font-medium text-gray-500 mb-3">Active Tasks</h3>
+                    <h3 className="text-sm font-medium text-muted-foreground mb-3">Active Tasks</h3>
                     <div className="space-y-2">
                       {workspace.activeTasks.map(task => (
                         <div
                           key={task.id}
-                          className="p-3 bg-white rounded-lg border cursor-pointer hover:bg-gray-50 transition-colors"
+                          className="p-3 bg-card rounded-lg border cursor-pointer hover:bg-muted/50 transition-colors"
                           onClick={() => updateTask(task.id, { status: 'completed' })}
                         >
                           <div className="flex items-center justify-between gap-3">
                             <span className="flex-1">{task.title}</span>
                             <span className={cn(
                               "px-2 py-1 rounded-full text-xs",
-                              task.priority === 'high' && "bg-red-100 text-red-700",
-                              task.priority === 'medium' && "bg-yellow-100 text-yellow-700",
-                              task.priority === 'low' && "bg-green-100 text-green-700"
+                              task.priority === 'high' && "bg-red-100 text-red-700 dark:bg-red-400/15 dark:text-red-300",
+                              task.priority === 'medium' && "bg-yellow-100 text-yellow-700 dark:bg-yellow-400/15 dark:text-yellow-200",
+                              task.priority === 'low' && "bg-green-100 text-green-700 dark:bg-green-400/15 dark:text-green-300"
                             )}>
                               {task.priority}
                             </span>
@@ -55,27 +55,27 @@ export default function TasksPage() {
                         </div>
                       ))}
                       {workspace.activeTasks.length === 0 && (
-                        <p className="text-sm text-gray-500 italic">No active tasks</p>
+                        <p className="text-sm text-muted-foreground italic">No active tasks</p>
                       )}
                     </div>
                   </div>
 
                   {/* Completed Tasks */}
                   <div>
-                    <h3 className="text-sm font-medium text-gray-500 mb-3">Completed Tasks</h3>
+                    <h3 className="text-sm font-medium text-muted-foreground mb-3">Completed Tasks</h3>
                     <div className="space-y-2">
                       {workspace.completedTasks.map(task => (
                         <div
                           key={task.id}
-                          className="p-3 bg-gray-50 rounded-lg border"
+                          className="p-3 bg-muted/50 rounded-lg border"
                         >
                           <div className="flex items-center justify-between gap-3">
-                            <span className="flex-1 text-gray-500 line-through">{task.title}</span>
+                            <span className="flex-1 text-muted-foreground line-through">{task.title}</span>
                             <span className={cn(
                               "px-2 py-1 rounded-full text-xs opacity-50",
-                              task.priority === 'high' && "bg-red-100 text-red-700",
-                              task.priority === 'medium' && "bg-yellow-100 text-yellow-700",
-                              task.priority === 'low' && "bg-green-100 text-green-700"
+                              task.priority === 'high' && "bg-red-100 text-red-700 dark:bg-red-400/15 dark:text-red-300",
+                              task.priority === 'medium' && "bg-yellow-100 text-yellow-700 dark:bg-yellow-400/15 dark:text-yellow-200",
+                              task.priority === 'low' && "bg-green-100 text-green-700 dark:bg-green-400/15 dark:text-green-300"
                             )}>
                               {task.priority}
                             </span>
@@ -83,7 +83,7 @@ export default function TasksPage() {
                         </div>
                       ))}
                       {workspace.completedTasks.length === 0 && (
-                        <p className="text-sm text-gray-500 italic">No completed tasks</p>
+                        <p className="text-sm text-muted-foreground italic">No completed tasks</p>
                       )}
                     </div>
                   </div>
@@ -93,7 +93,7 @@ export default function TasksPage() {
 
             {workspaces.length === 0 && (
               <Card className="p-6">
-                <p className="text-center text-gray-500">
+                <p className="text-center text-muted-foreground">
                   No workspaces found. Create a workspace to start adding tasks.
                 </p>
               </Card>

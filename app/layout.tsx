@@ -6,6 +6,7 @@ import { TaskPanel } from '@/components/task-panel'
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { TimerProvider } from '@/contexts/timer-context'
+import { ThemeProvider, themeInitScript } from '@/contexts/theme-context'
 import Link from 'next/link'
 
 
@@ -44,8 +45,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Sets the dark class before first paint; see contexts/theme-context.tsx */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link rel="manifest" href="/manifest.json" />
         <link rel="icon" href="/images/logo.png" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -66,11 +69,12 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
       </head>
       <body className="flex flex-col min-h-screen">
+        <ThemeProvider>
           <TimerProvider>
             <WorkspaceProvider>
                 <SpeedInsights />
                 <Analytics />
-                <div className="flex flex-col md:flex-row flex-1 bg-white">
+                <div className="flex flex-col md:flex-row flex-1 bg-background">
                   <Sidebar />
                   <main className="flex-1 p-4 md:p-6 overflow-y-auto">
                       {children}
@@ -79,23 +83,24 @@ export default function RootLayout({
                 </div>
             </WorkspaceProvider>
           </TimerProvider>
-        
-        <footer className="text-center p-3 md:p-4 text-xs md:text-sm text-gray-500 mt-auto" role="contentinfo">
+        </ThemeProvider>
+
+        <footer className="text-center p-3 md:p-4 text-xs md:text-sm text-muted-foreground mt-auto" role="contentinfo">
           <div className="flex justify-center gap-2 md:gap-4">
             <nav aria-label="Legal pages">
               <ul className="flex gap-2 md:gap-4">
                 <li>
-                  <Link href="/privacy" className="hover:text-gray-700">
+                  <Link href="/privacy" className="hover:text-foreground">
                     Privacy Policy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/terms" className="hover:text-gray-700">
+                  <Link href="/terms" className="hover:text-foreground">
                     Terms of Use
                   </Link>
                 </li>
                 <li>
-                  <Link href="/sitemap.xml" className="hover:text-gray-700">
+                  <Link href="/sitemap.xml" className="hover:text-foreground">
                     Sitemap
                   </Link>
                 </li>

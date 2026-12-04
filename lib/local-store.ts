@@ -125,3 +125,25 @@ export function loadAndMigrate(): {
 
   return { workspaces, tasks, currentWorkspaceId }
 }
+
+export const THEME_KEY = 'pomo_theme'
+
+export type ThemePreference = 'light' | 'dark'
+
+/** The user's explicit theme choice, or null to follow the system setting. */
+export function loadThemePreference(): ThemePreference | null {
+  try {
+    const value = localStorage.getItem(THEME_KEY)
+    return value === 'light' || value === 'dark' ? value : null
+  } catch {
+    return null
+  }
+}
+
+export function saveThemePreference(theme: ThemePreference): void {
+  try {
+    localStorage.setItem(THEME_KEY, theme)
+  } catch {
+    // ignore
+  }
+}

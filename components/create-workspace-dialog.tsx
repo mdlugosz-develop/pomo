@@ -34,7 +34,7 @@ export function CreateWorkspaceDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button className="p-1 hover:bg-gray-100 rounded">
+        <button className="p-1 hover:bg-accent rounded">
           <Plus className="w-4 h-4" />
         </button>
       </DialogTrigger>
@@ -67,7 +67,7 @@ export function CreateWorkspaceDialog() {
             <button
               type="submit"
               disabled={!name.trim() || isLoading}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600 dark:bg-blue-500/80 dark:hover:bg-blue-500 dark:focus:ring-offset-background focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Create Workspace
             </button>
