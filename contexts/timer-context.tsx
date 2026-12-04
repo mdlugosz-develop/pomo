@@ -6,6 +6,7 @@ import { useTimer, TimerMode, TimerSettings } from '@/hooks/use-timer'
 interface TimerContextType {
   mode: TimerMode
   formattedTime: string
+  progress: number
   isRunning: boolean
   settings: TimerSettings
   actions: {

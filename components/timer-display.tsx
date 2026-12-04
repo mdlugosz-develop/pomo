@@ -12,6 +12,7 @@ export function TimerDisplay() {
   const { 
     mode, 
     formattedTime, 
+    progress,
     isRunning,
     settings,
     actions: { switchMode, toggleTimer, resetTimer, updateSettings }
@@ -51,7 +52,12 @@ export function TimerDisplay() {
 
           {/* Timer Display */}
           <div className="flex justify-center mb-6 sm:mb-8" aria-live="polite" role="timer">
-            <TimerCountdown formattedTime={formattedTime} />
+            <TimerCountdown
+              formattedTime={formattedTime}
+              progress={progress}
+              isRunning={isRunning}
+              variant={mode === 'focus' ? 'focus' : 'break'}
+            />
           </div>
 
           {/* Timer Controls */}
