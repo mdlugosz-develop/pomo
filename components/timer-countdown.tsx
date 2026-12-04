@@ -27,7 +27,7 @@ export const TimerCountdown = memo(function TimerCountdown({
   return (
     <div
       className={cn(
-        'timer-pill relative isolate overflow-hidden text-5xl xs:text-6xl sm:text-7xl font-mono tabular-nums border-2 rounded-full px-8 sm:px-12 py-5 sm:py-8 whitespace-nowrap',
+        'timer-pill relative isolate overflow-hidden text-5xl xs:text-6xl sm:text-7xl font-mono tabular-nums border-2 rounded-full px-8 sm:px-12 py-5 sm:py-8 phone-landscape:text-[min(26vh,7rem)] phone-landscape:px-[7vh] phone-landscape:py-[3vh] whitespace-nowrap',
         variant === 'break' && 'timer-pill-break',
         isRunning && 'timer-pill-running'
       )}
