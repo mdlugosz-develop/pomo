@@ -3,7 +3,6 @@
 import { useWorkspace } from "@/contexts/workspace-context"
 import { Card } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
-import Script from 'next/script'
 
 export default function TasksPage() {
   const { workspaces, tasks, updateTask } = useWorkspace()
@@ -20,16 +19,6 @@ export default function TasksPage() {
 
   return (
     <div className="h-full flex flex-col">
-      <Script id="tasks-structured-data" type="application/ld+json" dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          "name": "Task Management with Pomodoro Technique",
-          "description": "Manage your tasks efficiently with PomoTime using the Pomodoro technique.",
-          "url": "https://www.pomotime.io/tasks"
-        })
-      }} />
-
       <div className="flex-none p-6">
         <h1 className="text-2xl font-semibold">Workspaces & Tasks</h1>
       </div>

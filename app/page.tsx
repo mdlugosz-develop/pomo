@@ -1,35 +1,52 @@
-'use client'
-
 import { TimerDisplay } from '@/components/timer-display'
 import { DashboardStats } from '@/components/dashboard-stats'
-import Script from 'next/script'
+import { HomeContent, homeFaqs } from '@/components/home-content'
+import { JsonLd } from '@/components/json-ld'
 
 export default function Home() {
   return (
     <div className="container max-w-5xl mx-auto px-2 sm:px-4 py-4 sm:py-8">
-      <Script id="structured-data" type="application/ld+json" dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
+      <JsonLd
+        data={{
           "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
+          "@type": "WebApplication",
           "name": "PomoTime",
+          "url": "https://www.pomotime.io/",
           "applicationCategory": "ProductivityApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
           "offers": {
             "@type": "Offer",
             "price": "0",
             "priceCurrency": "USD"
           },
-          "operatingSystem": "Any",
-          "description": "A Pomodoro timer application that helps users manage tasks efficiently with focused work sessions and scheduled breaks.",
-          "url": "https://www.pomotime.io"
-        })
-      }} />
+          "description": "A free online Pomodoro timer with a built-in task list. Focus sessions, short and long breaks, and custom timer lengths, with no signup."
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": homeFaqs.map(faq => ({
+            "@type": "Question",
+            "name": faq.question,
+            "acceptedAnswer": { "@type": "Answer", "text": faq.answer }
+          }))
+        }}
+      />
 
-      <h1 className="sr-only">PomoTime - Productivity with Pomodoro Technique</h1>
-      <p className="sr-only">Boost your productivity with PomoTime, the ultimate Pomodoro timer app. Manage tasks efficiently with focused work sessions and scheduled breaks.</p>
-      
+      <header className="mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Pomodoro Timer</h1>
+        <p className="mt-1 text-gray-600">
+          A free online focus timer with a built-in task list. No signup needed.
+        </p>
+      </header>
+
       <DashboardStats />
 
       <TimerDisplay />
+
+      <HomeContent />
     </div>
   )
 }
