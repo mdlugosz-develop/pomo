@@ -22,7 +22,7 @@ export function ComingSoonDialog({ isOpen, onClose }: ComingSoonDialogProps) {
           </DialogTitle>
         </DialogHeader>
         <div className="py-6">
-          <p className="text-gray-600 text-center">
+          <p className="text-muted-foreground text-center">
             Sign ups are temporarily disabled while we prepare for launch. 
             Check back soon!
           </p>

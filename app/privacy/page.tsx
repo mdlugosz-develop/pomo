@@ -54,7 +54,7 @@ export default function PrivacyPolicy() {
           </p>
         </section>
 
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-muted-foreground">
           Last updated: {new Date().toLocaleDateString()}
         </p>
       </div>

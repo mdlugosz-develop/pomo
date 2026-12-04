@@ -40,31 +40,33 @@ body {
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
   }
+  /* Dark mode: a soft, low-glare slate-blue palette rather than pure black and white,
+     so long focus sessions are easier on the eyes. */
   .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --background: 222 22% 12%;
+    --foreground: 220 15% 84%;
+    --card: 222 20% 15%;
+    --card-foreground: 220 15% 84%;
+    --popover: 222 20% 15%;
+    --popover-foreground: 220 15% 84%;
+    --primary: 214 30% 78%;
+    --primary-foreground: 222 22% 12%;
+    --secondary: 222 16% 20%;
+    --secondary-foreground: 220 15% 84%;
+    --muted: 222 16% 19%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 222 16% 21%;
+    --accent-foreground: 220 15% 88%;
+    --destructive: 0 55% 50%;
+    --destructive-foreground: 220 15% 92%;
+    --border: 222 14% 23%;
+    --input: 222 14% 25%;
+    --ring: 214 30% 65%;
+    --chart-1: 214 45% 65%;
+    --chart-2: 160 35% 55%;
+    --chart-3: 30 55% 62%;
+    --chart-4: 270 35% 68%;
+    --chart-5: 340 40% 65%;
   }
 }
 
@@ -74,6 +76,7 @@ body {
   }
   body {
     @apply bg-background text-foreground;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 }
 

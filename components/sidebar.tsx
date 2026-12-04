@@ -7,6 +7,7 @@ import { Workspaces } from '@/components/workspaces'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { MiniTimer } from './mini-timer'
+import { ThemeToggle } from './theme-toggle'
 import { useState, useEffect } from 'react'
 
 export function Sidebar() {
@@ -43,7 +44,7 @@ export function Sidebar() {
       {/* Mobile menu button */}
       {isMobile && (
         <button 
-          className="fixed top-4 left-4 z-30 p-2 bg-white rounded-md shadow-md md:hidden"
+          className="fixed top-4 left-4 z-30 p-2 bg-background rounded-md shadow-md md:hidden"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close menu" : "Open menu"}
         >
@@ -54,7 +55,7 @@ export function Sidebar() {
       {/* Sidebar */}
       <aside 
         className={cn(
-          "w-full md:w-[300px] border-r p-4 flex flex-col h-screen bg-white z-20",
+          "w-full md:w-[300px] border-r p-4 flex flex-col h-screen bg-background z-20",
           "transition-all duration-300 ease-in-out",
           isMobile && !isOpen ? "fixed -left-full" : isMobile ? "fixed left-0" : ""
         )}
@@ -71,14 +72,17 @@ export function Sidebar() {
             />
           </Link>
           <span className="font-medium">PomoTime</span>
+          <div className="ml-auto">
+            <ThemeToggle />
+          </div>
         </div>
         
         <nav className="space-y-2 mb-6" aria-label="Main Navigation">
           <Link
             href="/"
             className={cn(
-              "flex items-center gap-2 px-3 py-2 text-sm hover:bg-gray-100 rounded-md",
-              pathname === "/" && "bg-gray-100"
+              "flex items-center gap-2 px-3 py-2 text-sm hover:bg-accent rounded-md",
+              pathname === "/" && "bg-accent"
             )}
             aria-current={pathname === "/" ? "page" : undefined}
             onClick={handleLinkClick}
@@ -89,8 +93,8 @@ export function Sidebar() {
           <Link
             href="/tasks"
             className={cn(
-              "flex items-center gap-2 px-3 py-2 text-sm hover:bg-gray-100 rounded-md",
-              pathname === "/tasks" && "bg-gray-100"
+              "flex items-center gap-2 px-3 py-2 text-sm hover:bg-accent rounded-md",
+              pathname === "/tasks" && "bg-accent"
             )}
             aria-current={pathname === "/tasks" ? "page" : undefined}
             onClick={handleLinkClick}
@@ -101,8 +105,8 @@ export function Sidebar() {
           <Link
             href="/about"
             className={cn(
-              "flex items-center gap-2 px-3 py-2 text-sm hover:bg-gray-100 rounded-md",
-              pathname === "/about" && "bg-gray-100"
+              "flex items-center gap-2 px-3 py-2 text-sm hover:bg-accent rounded-md",
+              pathname === "/about" && "bg-accent"
             )}
             aria-current={pathname === "/about" ? "page" : undefined}
             onClick={handleLinkClick}
@@ -115,7 +119,7 @@ export function Sidebar() {
         <Workspaces />
 
         {showMiniTimer && (
-          <div className="mt-4 p-3 border rounded-lg bg-white" aria-label="Mini timer">
+          <div className="mt-4 p-3 border rounded-lg bg-background" aria-label="Mini timer">
             <MiniTimer />
           </div>
         )}

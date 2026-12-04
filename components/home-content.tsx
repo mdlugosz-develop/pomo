@@ -35,9 +35,9 @@ export const homeFaqs = [
 
 export function HomeContent() {
   return (
-    <div className="mt-12 space-y-10 text-gray-700 leading-relaxed">
+    <div className="mt-12 space-y-10 text-foreground/85 leading-relaxed">
       <section aria-labelledby="how-to-heading">
-        <h2 id="how-to-heading" className="text-xl font-semibold text-gray-900 mb-3">
+        <h2 id="how-to-heading" className="text-xl font-semibold text-foreground mb-3">
           How to use this Pomodoro timer
         </h2>
         <ol className="list-decimal pl-5 space-y-2">
@@ -64,7 +64,7 @@ export function HomeContent() {
       </section>
 
       <section aria-labelledby="technique-heading">
-        <h2 id="technique-heading" className="text-xl font-semibold text-gray-900 mb-3">
+        <h2 id="technique-heading" className="text-xl font-semibold text-foreground mb-3">
           What is the Pomodoro Technique?
         </h2>
         <p className="mb-3">
@@ -76,7 +76,7 @@ export function HomeContent() {
         <p>
           Working against a timer makes it easier to start, keeps distractions out, and the
           regular breaks stop you from burning out over a long day of studying or work.{' '}
-          <Link href="/about" className="text-blue-600 underline hover:text-blue-800">
+          <Link href="/about" className="text-blue-600 underline hover:text-blue-800 dark:text-blue-300 dark:hover:text-blue-200">
             Learn more about the Pomodoro Technique
           </Link>
           .
@@ -84,7 +84,7 @@ export function HomeContent() {
       </section>
 
       <section aria-labelledby="features-heading">
-        <h2 id="features-heading" className="text-xl font-semibold text-gray-900 mb-3">
+        <h2 id="features-heading" className="text-xl font-semibold text-foreground mb-3">
           A Pomodoro timer with a built-in task list
         </h2>
         <ul className="list-disc pl-5 space-y-2">
@@ -112,13 +112,13 @@ export function HomeContent() {
       </section>
 
       <section aria-labelledby="faq-heading">
-        <h2 id="faq-heading" className="text-xl font-semibold text-gray-900 mb-3">
+        <h2 id="faq-heading" className="text-xl font-semibold text-foreground mb-3">
           Frequently asked questions
         </h2>
         <div className="space-y-5">
           {homeFaqs.map(faq => (
             <div key={faq.question}>
-              <h3 className="font-semibold text-gray-900 mb-1">{faq.question}</h3>
+              <h3 className="font-semibold text-foreground mb-1">{faq.question}</h3>
               <p>{faq.answer}</p>
             </div>
           ))}

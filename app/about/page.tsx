@@ -78,7 +78,7 @@ export default function AboutPage() {
         <Card className="p-6 mb-8">
           <h2 className="text-xl font-semibold mb-4">What is the Pomodoro Technique?</h2>
           <p className="mb-4">
-          <a href="https://www.pomodorotechnique.com/" className="font-semibold text-blue-600 underline hover:text-blue-800">The Pomodoro Technique</a> is a time management method developed by Francesco Cirillo in the late 1980s. 
+          <a href="https://www.pomodorotechnique.com/" className="font-semibold text-blue-600 underline hover:text-blue-800 dark:text-blue-300 dark:hover:text-blue-200">The Pomodoro Technique</a> is a time management method developed by Francesco Cirillo in the late 1980s. 
             
             The technique uses a timer to break down work into intervals, traditionally 25 minutes in length, 
             separated by short breaks of 5 minutes. Each interval is known as a &quot;pomodoro,&quot; the Italian word for tomato, 
@@ -144,7 +144,7 @@ export default function AboutPage() {
           <div className="mt-6">
             <Link 
               href="/" 
-              className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+              className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 dark:bg-blue-500/80 dark:hover:bg-blue-500 transition-colors"
             >
               Start Using PomoTime Now
             </Link>

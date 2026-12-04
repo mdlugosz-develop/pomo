@@ -158,7 +158,7 @@ export function TaskPanel() {
         <div className="space-y-2">
           <button
             onClick={() => setShowCompleted(!showCompleted)}
-            className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700"
+            className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
           >
             {showCompleted ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
             Completed ({completedTasks.length})
@@ -181,7 +181,7 @@ export function TaskPanel() {
       )}
 
       {filteredTasks.length === 0 && (
-        <p className="text-sm text-gray-500 text-center py-4">
+        <p className="text-sm text-muted-foreground text-center py-4">
           No tasks yet
         </p>
       )}
@@ -193,7 +193,7 @@ export function TaskPanel() {
       {/* Mobile toggle button */}
       {isMobile && (
         <button 
-          className="fixed top-4 right-4 z-30 p-2 bg-white rounded-md shadow-md md:hidden"
+          className="fixed top-4 right-4 z-30 p-2 bg-background rounded-md shadow-md md:hidden"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close tasks" : "Open tasks"}
         >
@@ -204,7 +204,7 @@ export function TaskPanel() {
       {/* Task panel */}
       <div 
         className={cn(
-          "w-full md:w-[300px] border-l p-4 flex flex-col h-screen bg-white overflow-y-auto z-20",
+          "w-full md:w-[300px] border-l p-4 flex flex-col h-screen bg-background overflow-y-auto z-20",
           "transition-all duration-300 ease-in-out",
           isMobile && !isOpen ? "fixed -right-full" : isMobile ? "fixed right-0" : ""
         )}
@@ -223,7 +223,7 @@ export function TaskPanel() {
             />
             <button
               onClick={handleCreateTask}
-              className="p-2 hover:bg-gray-100 rounded"
+              className="p-2 hover:bg-accent rounded"
               disabled={!newTaskTitle.trim()}
             >
               <Plus className="w-4 h-4" />

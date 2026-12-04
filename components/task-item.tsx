@@ -39,8 +39,8 @@ export function TaskItem({
       className={cn(
         "group p-3 rounded-md border transition-colors",
         task.status === 'completed' 
-          ? "bg-gray-50 border-gray-200" 
-          : "hover:border-gray-300",
+          ? "bg-muted/50 border-border" 
+          : "hover:border-foreground/20",
         isDragging && "shadow-lg",
       )}
     >
@@ -60,8 +60,8 @@ export function TaskItem({
               className={cn(
                 "text-sm font-medium cursor-pointer",
                 task.status === 'completed' 
-                  ? "text-gray-400 line-through" 
-                  : "text-gray-700"
+                  ? "text-muted-foreground/70 line-through" 
+                  : "text-foreground"
               )}
             >
               {task.title}
@@ -74,8 +74,8 @@ export function TaskItem({
               <span className={cn(
                 "text-xs",
                 task.status === 'completed' 
-                  ? "text-gray-400" 
-                  : "text-gray-500"
+                  ? "text-muted-foreground/70" 
+                  : "text-muted-foreground"
               )}>
                 Due: {new Date(task.due_date).toLocaleDateString()}
               </span>
@@ -85,8 +85,8 @@ export function TaskItem({
             <p className={cn(
               "text-sm mt-1",
               task.status === 'completed' 
-                ? "text-gray-400 line-through" 
-                : "text-gray-500"
+                ? "text-muted-foreground/70 line-through" 
+                : "text-muted-foreground"
             )}>
               {task.description}
             </p>
@@ -94,7 +94,7 @@ export function TaskItem({
         </div>
         <button
           onClick={() => onDelete(task.id)}
-          className="text-gray-400 hover:text-gray-500"
+          className="text-muted-foreground/70 hover:text-muted-foreground"
         >
           ×
         </button>
