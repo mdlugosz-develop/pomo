@@ -35,16 +35,22 @@ export default function Home() {
         }}
       />
 
-      <header className="mb-6 sm:mb-8">
+      <header className="mb-5 sm:mb-8">
         <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Pomodoro Timer</h1>
         <p className="mt-1 text-muted-foreground">
           A free online focus timer with a built-in task list. No signup needed.
         </p>
       </header>
 
-      <DashboardStats />
-
-      <TimerDisplay />
+      {/* On mobile the timer comes first; from md up the stats sit above it */}
+      <div className="flex flex-col">
+        <div className="order-2 md:order-1">
+          <DashboardStats />
+        </div>
+        <div className="order-1 md:order-2 mb-6 md:mb-0">
+          <TimerDisplay />
+        </div>
+      </div>
 
       <HomeContent />
     </div>

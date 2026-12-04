@@ -1,11 +1,11 @@
 'use client'
 
-import { useState, KeyboardEvent, useEffect } from 'react'
+import { useState, KeyboardEvent } from 'react'
 import { useWorkspace } from '@/contexts/workspace-context'
-import { Plus, ChevronDown, ChevronRight, ClipboardList, X } from 'lucide-react'
+import { Plus, ChevronDown, ChevronRight, X } from 'lucide-react'
 import { Input } from './ui/input'
 import { TaskItem } from './task-item'
-import { cn } from '@/lib/utils'
+import { drawerClasses } from '@/lib/drawer'
 import {
   DndContext,
   DragEndEvent,
@@ -20,28 +20,16 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable'
 
-export function TaskPanel() {
+interface TaskPanelProps {
+  /** Mobile only: whether the drawer is open */
+  mobileOpen: boolean
+  onClose: () => void
+}
+
+export function TaskPanel({ mobileOpen, onClose }: TaskPanelProps) {
   const { currentWorkspace, tasks, createTask, updateTask, deleteTask, updateTaskOrder } = useWorkspace()
   const [newTaskTitle, setNewTaskTitle] = useState('')
   const [showCompleted, setShowCompleted] = useState(false)
-  const [isOpen, setIsOpen] = useState(false)
-  const [isMobile, setIsMobile] = useState(false)
-
-  // Handle responsive layout
-  useEffect(() => {
-    const checkIfMobile = () => {
-      setIsMobile(window.innerWidth < 768)
-    }
-    
-    // Check on initial load
-    checkIfMobile()
-    
-    // Add event listener for window resize
-    window.addEventListener('resize', checkIfMobile)
-    
-    // Clean up event listener
-    return () => window.removeEventListener('resize', checkIfMobile)
-  }, [])
 
   // Configure sensors for drag detection
   const sensors = useSensors(
@@ -189,30 +177,21 @@ export function TaskPanel() {
   )
 
   return (
-    <>
-      {/* Mobile toggle button */}
-      {isMobile && (
-        <button 
-          className="fixed top-4 right-4 z-30 p-2 bg-background rounded-md shadow-md md:hidden"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? "Close tasks" : "Open tasks"}
-        >
-          {isOpen ? <X className="w-5 h-5" /> : <ClipboardList className="w-5 h-5" />}
-        </button>
-      )}
-
-      {/* Task panel */}
-      <div 
-        className={cn(
-          "w-full md:w-[300px] border-l p-4 flex flex-col h-screen bg-background overflow-y-auto z-20",
-          "transition-all duration-300 ease-in-out",
-          isMobile && !isOpen ? "fixed -right-full" : isMobile ? "fixed right-0" : ""
-        )}
-      >
+    <aside className={drawerClasses('right', mobileOpen)} aria-label="Tasks">
         <div className="mb-4">
-          <h2 className="font-medium mb-4">
-            {currentWorkspace?.name || 'Select a workspace'}
-          </h2>
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <h2 className="font-medium truncate">
+              {currentWorkspace?.name || 'Select a workspace'}
+            </h2>
+            <button
+              type="button"
+              onClick={onClose}
+              className="md:hidden p-2 -mr-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent"
+              aria-label="Close tasks"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
           <div className="flex gap-2">
             <Input
               value={newTaskTitle}
@@ -223,25 +202,15 @@ export function TaskPanel() {
             />
             <button
               onClick={handleCreateTask}
-              className="p-2 hover:bg-accent rounded"
+              className="p-2 hover:bg-accent rounded disabled:opacity-40"
               disabled={!newTaskTitle.trim()}
+              aria-label="Add task"
             >
               <Plus className="w-4 h-4" />
             </button>
           </div>
         </div>
         <TaskList />
-      </div>
-
-      {/* Overlay for mobile */}
-      {isMobile && isOpen && (
-        <div 
-          className="fixed inset-0 bg-black/30 z-10 md:hidden"
-          onClick={() => setIsOpen(false)}
-          aria-hidden="true"
-        />
-      )}
-    </>
+    </aside>
   )
 }
-  

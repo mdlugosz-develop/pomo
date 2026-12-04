@@ -112,9 +112,9 @@ main {
 
 /* Mobile responsive styles */
 @media (max-width: 767px) {
+  /* On mobile the page scrolls normally under the sticky header (components/mobile-header.tsx) */
   main {
-    max-height: calc(100vh - 5rem);
-    padding-top: 3.5rem; /* Space for the mobile menu buttons */
+    max-height: none;
   }
   
   /* Adjust font sizes for mobile */

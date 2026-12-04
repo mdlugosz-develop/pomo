@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { WorkspaceProvider } from '@/contexts/workspace-context'
-import { Sidebar } from '@/components/sidebar'
-import { TaskPanel } from '@/components/task-panel'
+import { AppShell } from '@/components/app-shell'
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { TimerProvider } from '@/contexts/timer-context'
@@ -74,13 +73,7 @@ export default function RootLayout({
             <WorkspaceProvider>
                 <SpeedInsights />
                 <Analytics />
-                <div className="flex flex-col md:flex-row flex-1 bg-background">
-                  <Sidebar />
-                  <main className="flex-1 p-4 md:p-6 overflow-y-auto">
-                      {children}
-                  </main>
-                  <TaskPanel />
-                </div>
+                <AppShell>{children}</AppShell>
             </WorkspaceProvider>
           </TimerProvider>
         </ThemeProvider>

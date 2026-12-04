@@ -28,19 +28,19 @@ export function TimerDisplay() {
     <section aria-labelledby="timer-heading">
       <h2 id="timer-heading" className="text-xl font-semibold mb-4">Pomodoro Timer</h2>
       <Card className="w-full min-w-0">
-        <CardContent className="pt-6 overflow-hidden">
+        <CardContent className="px-3 pt-5 pb-5 sm:p-6 overflow-hidden">
           {/* Timer Mode Selection */}
           <nav aria-label="Timer modes" className="flex flex-wrap justify-center gap-1 sm:gap-2 mb-6 sm:mb-8 px-1 sm:px-2">
             {modes.map((modeOption) => (
               <Button
                 key={modeOption.id}
                 variant={mode === modeOption.id ? "default" : "ghost"}
-                className="gap-1 sm:gap-2 whitespace-nowrap text-xs sm:text-sm px-2 sm:px-3"
+                className="gap-1.5 sm:gap-2 whitespace-nowrap text-sm px-3"
                 onClick={() => switchMode(modeOption.id)}
                 aria-pressed={mode === modeOption.id}
                 aria-label={`${modeOption.label} mode`}
               >
-                <modeOption.icon className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" aria-hidden="true" />
+                <modeOption.icon className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
                 <span className="hidden xs:inline">{modeOption.label}</span>
                 <span className="xs:hidden">
                   {modeOption.id === 'focus' ? 'Focus' : 
@@ -67,7 +67,7 @@ export function TimerDisplay() {
               size="icon"
               onClick={toggleTimer}
               aria-label={isRunning ? "Stop timer" : "Start timer"}
-              className="h-10 w-10 sm:h-12 sm:w-12"
+              className="h-12 w-12"
             >
               {isRunning ? <StopIcon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" /> : <PlayIcon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />}
             </Button>
@@ -76,7 +76,7 @@ export function TimerDisplay() {
               size="icon"
               onClick={() => resetTimer()}
               aria-label="Reset timer"
-              className="h-10 w-10 sm:h-12 sm:w-12"
+              className="h-12 w-12"
             >
               <RefreshCcw className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
             </Button>
