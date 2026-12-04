@@ -46,7 +46,8 @@ export function TaskItem({
     >
       <div className="flex items-start gap-3">
         <button
-          className="mt-1 opacity-0 group-hover:opacity-40 hover:opacity-100 touch-none"
+          className="mt-1 opacity-0 group-hover:opacity-40 hover:opacity-100 [@media(hover:none)]:opacity-40 touch-none"
+          aria-label="Drag to reorder"
           {...attributes}
           {...listeners}
         >
@@ -94,7 +95,8 @@ export function TaskItem({
         </div>
         <button
           onClick={() => onDelete(task.id)}
-          className="text-muted-foreground/70 hover:text-muted-foreground"
+          className="-mr-1 -mt-1 grid h-7 w-7 shrink-0 place-items-center rounded text-lg leading-none text-muted-foreground/70 hover:text-muted-foreground"
+          aria-label={`Delete task ${task.title}`}
         >
           ×
         </button>

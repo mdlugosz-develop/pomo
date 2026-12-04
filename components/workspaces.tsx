@@ -35,7 +35,7 @@ export function Workspaces() {
             <div
               key={workspace.id}
               className={cn(
-                "group flex items-center justify-between px-3 py-2 text-sm rounded-md hover:bg-accent transition-colors",
+                "group flex items-center justify-between px-3 py-1.5 md:py-2 text-sm rounded-md hover:bg-accent transition-colors",
                 currentWorkspace?.id === workspace.id && "bg-accent font-medium"
               )}
             >
@@ -48,7 +48,7 @@ export function Workspaces() {
               <button
                 onClick={(e) => handleDelete(e, workspace.id, workspace.name)}
                 aria-label={`Delete workspace ${workspace.name}`}
-                className="opacity-0 group-hover:opacity-100 hover:text-red-600 p-1 rounded-md hover:bg-red-50 dark:hover:text-red-400 dark:hover:bg-red-400/10 transition-opacity"
+                className="opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-60 hover:text-red-600 p-1 rounded-md hover:bg-red-50 dark:hover:text-red-400 dark:hover:bg-red-400/10 transition-opacity"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

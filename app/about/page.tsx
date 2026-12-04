@@ -75,7 +75,7 @@ export default function AboutPage() {
       <h1 className="text-3xl font-bold mb-6">The Pomodoro Technique</h1>
 
       <div className="prose lg:prose-lg max-w-none">
-        <Card className="p-6 mb-8">
+        <Card className="p-4 sm:p-6 mb-8">
           <h2 className="text-xl font-semibold mb-4">What is the Pomodoro Technique?</h2>
           <p className="mb-4">
           <a href="https://www.pomodorotechnique.com/" className="font-semibold text-blue-600 underline hover:text-blue-800 dark:text-blue-300 dark:hover:text-blue-200">The Pomodoro Technique</a> is a time management method developed by Francesco Cirillo in the late 1980s. 
@@ -90,7 +90,7 @@ export default function AboutPage() {
           </p>
         </Card>
 
-        <Card className="p-6 mb-8">
+        <Card className="p-4 sm:p-6 mb-8">
           <h2 className="text-xl font-semibold mb-4">How Does It Work?</h2>
           <ol className="list-decimal pl-5 space-y-2 mb-4">
             <li><strong>Choose a task</strong> you&apos;d like to get done</li>
@@ -106,7 +106,7 @@ export default function AboutPage() {
           </p>
         </Card>
 
-        <Card className="p-6 mb-8">
+        <Card className="p-4 sm:p-6 mb-8">
           <h2 className="text-xl font-semibold mb-4">Benefits of the Pomodoro Technique</h2>
           <ul className="list-disc pl-5 space-y-2">
             <li><strong>Improved Focus:</strong> By working in short, focused intervals, you train your brain to concentrate for short periods.</li>
@@ -118,7 +118,7 @@ export default function AboutPage() {
           </ul>
         </Card>
 
-        <Card className="p-6 mb-8">
+        <Card className="p-4 sm:p-6 mb-8">
           <h2 className="text-xl font-semibold mb-4">Frequently Asked Questions</h2>
           <div className="space-y-5">
             {aboutFaqs.map(faq => (
@@ -130,7 +130,7 @@ export default function AboutPage() {
           </div>
         </Card>
 
-        <Card className="p-6">
+        <Card className="p-4 sm:p-6">
           <h2 className="text-xl font-semibold mb-4">Get Started with PomoTime</h2>
           <p className="mb-4">
             PomoTime is designed to help you implement the Pomodoro Technique effectively. Our app provides:

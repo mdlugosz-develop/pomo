@@ -19,11 +19,11 @@ export default function TasksPage() {
 
   return (
     <div className="h-full flex flex-col">
-      <div className="flex-none p-6">
+      <div className="flex-none pb-4 sm:p-6">
         <h1 className="text-2xl font-semibold">Workspaces & Tasks</h1>
       </div>
       
-      <div className="flex-1 overflow-auto px-3 sm:px-6 pb-6">
+      <div className="flex-1 overflow-auto sm:px-6 pb-6">
         <div className="max-w-5xl mx-auto">
           <div className="grid gap-4 sm:gap-6">
             {workspaceData.map((workspace) => (
