@@ -224,6 +224,8 @@ export function useTimer() {
     sessionCount,
     settings,
     formattedTime: formatTime(timeLeft),
+    // 0 at the start of a session, 1 when it ends
+    progress: settings[mode] > 0 ? Math.min(1, Math.max(0, 1 - timeLeft / settings[mode])) : 0,
     actions: {
       switchMode: (newMode: TimerMode) => switchMode(newMode, false),
       toggleTimer,
