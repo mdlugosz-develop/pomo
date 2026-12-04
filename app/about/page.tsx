@@ -1,12 +1,40 @@
 import { Card } from "@/components/ui/card"
-import Script from 'next/script'
+import { JsonLd } from '@/components/json-ld'
 import Link from 'next/link'
+
+const aboutFaqs = [
+  {
+    question: 'Why are pomodoros 25 minutes long?',
+    answer:
+      "25 minutes is the length Francesco Cirillo settled on: long enough to make real progress on a task, short enough that it's easy to start and stay focused until the end. Many people adjust it to 30, 45 or 50 minutes once the habit sticks.",
+  },
+  {
+    question: 'What should I do during a Pomodoro break?',
+    answer:
+      'Step away from the task. Stand up, stretch, get water or rest your eyes. Avoid starting anything that is hard to stop, like email or social media, so the break actually recharges you.',
+  },
+  {
+    question: 'What if I get interrupted during a pomodoro?',
+    answer:
+      'For quick interruptions, note them down and deal with them after the pomodoro ends. If you have to stop completely, reset the timer and start a fresh pomodoro later instead of counting a broken one.',
+  },
+  {
+    question: 'Is the Pomodoro Technique good for studying?',
+    answer:
+      'Yes. It is popular with students because short, timed sessions make long study days manageable, and the regular breaks help you remember more and avoid fatigue.',
+  },
+  {
+    question: 'How many pomodoros should I do in a day?',
+    answer:
+      'There is no fixed number. Many people find 8 to 12 focused pomodoros a productive day. Start with a few and track how many you complete to learn your own pace.',
+  },
+]
 
 export default function AboutPage() {
   return (
     <div className="container max-w-4xl mx-auto pb-8">
-      <Script id="about-structured-data" type="application/ld+json" dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
+      <JsonLd
+        data={{
           "@context": "https://schema.org",
           "@type": "Article",
           "headline": "The Pomodoro Technique: Boost Your Productivity",
@@ -25,13 +53,24 @@ export default function AboutPage() {
             }
           },
           "datePublished": "2023-12-24",
-          "dateModified": "2023-12-24",
+          "dateModified": "2026-12-03",
           "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://www.pomotime.io/about"
           }
-        })
-      }} />
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": aboutFaqs.map(faq => ({
+            "@type": "Question",
+            "name": faq.question,
+            "acceptedAnswer": { "@type": "Answer", "text": faq.answer }
+          }))
+        }}
+      />
 
       <h1 className="text-3xl font-bold mb-6">The Pomodoro Technique</h1>
 
@@ -39,7 +78,7 @@ export default function AboutPage() {
         <Card className="p-6 mb-8">
           <h2 className="text-xl font-semibold mb-4">What is the Pomodoro Technique?</h2>
           <p className="mb-4">
-          <a href="https://www.pomodorotechnique.com/#" style={{ color: 'blue', fontWeight: 'bold' }}>The Pomodoro Technique</a> is a time management method developed by Francesco Cirillo in the late 1980s. 
+          <a href="https://www.pomodorotechnique.com/" className="font-semibold text-blue-600 underline hover:text-blue-800">The Pomodoro Technique</a> is a time management method developed by Francesco Cirillo in the late 1980s. 
             
             The technique uses a timer to break down work into intervals, traditionally 25 minutes in length, 
             separated by short breaks of 5 minutes. Each interval is known as a &quot;pomodoro,&quot; the Italian word for tomato, 
@@ -77,6 +116,18 @@ export default function AboutPage() {
             <li><strong>Reduced Mental Fatigue:</strong> Regular breaks help maintain mental freshness and prevent burnout.</li>
             <li><strong>Improved Work-Life Balance:</strong> Clear boundaries between work and rest time help maintain a healthy balance.</li>
           </ul>
+        </Card>
+
+        <Card className="p-6 mb-8">
+          <h2 className="text-xl font-semibold mb-4">Frequently Asked Questions</h2>
+          <div className="space-y-5">
+            {aboutFaqs.map(faq => (
+              <div key={faq.question}>
+                <h3 className="font-semibold mb-1">{faq.question}</h3>
+                <p>{faq.answer}</p>
+              </div>
+            ))}
+          </div>
         </Card>
 
         <Card className="p-6">

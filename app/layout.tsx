@@ -13,9 +13,8 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.pomotime.io"),
   alternates: { canonical: "./" },
   applicationName: "PomoTime",
-  title: "PomoTime - Productivity with Pomodoro Technique",
-  description: "Boost your productivity with PomoTime, the ultimate Pomodoro timer app. Manage tasks efficiently with focused work sessions and scheduled breaks to maximize your productivity and maintain mental freshness.",
-  keywords: "pomodoro timer, productivity app, task management, time management, focus sessions, pomodoro technique",
+  title: "Pomodoro Timer with Task List – Free, No Signup | PomoTime",
+  description: "Free online Pomodoro timer with a built-in task list. 25-minute focus sessions, short and long breaks, and custom timer lengths. No account or signup needed.",
   authors: [{ name: "PomoTime Team" }],
   creator: "PomoTime",
   publisher: "PomoTime",
@@ -24,26 +23,18 @@ export const metadata: Metadata = {
     telephone: false,
     address: false,
   },
+  // og:image and twitter:image come from app/opengraph-image.tsx
   openGraph: {
-    title: "PomoTime - Productivity with Pomodoro Technique",
-    description: "Boost your productivity with PomoTime, the ultimate Pomodoro timer app. Manage tasks efficiently with focused work sessions and scheduled breaks.",
+    title: "Pomodoro Timer with Task List – Free, No Signup | PomoTime",
+    description: "Free online Pomodoro timer with a built-in task list. Focus sessions, breaks and custom timer lengths, with no signup.",
     url: "https://www.pomotime.io",
     siteName: "PomoTime",
-    images: [
-      {
-        url: "https://www.pomotime.io/images/logo.png",
-        width: 800,
-        height: 600,
-        alt: "PomoTime - Pomodoro timer and task manager",
-      },
-    ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "PomoTime - Productivity with Pomodoro Technique",
-    description: "Manage tasks efficiently with focused work sessions using the Pomodoro technique",
-    images: ["https://www.pomotime.io/images/logo.png"],
+    title: "Pomodoro Timer with Task List – Free, No Signup | PomoTime",
+    description: "Free online Pomodoro timer with a built-in task list. No signup needed.",
   },
 };
 
