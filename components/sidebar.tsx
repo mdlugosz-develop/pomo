@@ -1,6 +1,7 @@
 'use client'
 
-import { Home, ListTodo, Info, X } from 'lucide-react'
+import { useState } from 'react'
+import { Home, ListTodo, Info, MessageSquare, X } from 'lucide-react'
 import Link from "next/link"
 import Image from "next/image"
 import { Workspaces } from '@/components/workspaces'
@@ -9,6 +10,7 @@ import { cn } from '@/lib/utils'
 import { MiniTimer } from './mini-timer'
 import { ThemeToggle } from './theme-toggle'
 import { drawerClasses } from '@/lib/drawer'
+import { FeedbackDialog } from './feedback-dialog'
 
 interface SidebarProps {
   /** Mobile only: whether the drawer is open */
@@ -19,6 +21,7 @@ interface SidebarProps {
 export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
   const pathname = usePathname()
   const showMiniTimer = pathname !== '/'
+  const [feedbackOpen, setFeedbackOpen] = useState(false)
 
   return (
     <aside className={drawerClasses('left', mobileOpen)} aria-label="Application navigation">
@@ -80,7 +83,17 @@ export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
             <Info className="w-4 h-4" aria-hidden="true" />
             <span>About</span>
           </Link>
+          <button
+            type="button"
+            onClick={() => setFeedbackOpen(true)}
+            className="flex w-full items-center gap-2 px-3 py-2.5 md:py-2 text-sm hover:bg-accent rounded-md"
+          >
+            <MessageSquare className="w-4 h-4" aria-hidden="true" />
+            <span>Send feedback</span>
+          </button>
         </nav>
+
+        <FeedbackDialog isOpen={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
 
         <Workspaces />
 
