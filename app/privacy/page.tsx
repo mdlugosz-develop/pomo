@@ -20,6 +20,12 @@ export default function PrivacyPolicy() {
             If you contact us for support, we receive the information you choose to
             include in your message.
           </p>
+          <p className="mb-4">
+            If you send feedback through the app, we receive your rating, your
+            message and the page you were on. It is delivered to us by email
+            through our email provider, Resend. Please don&apos;t include personal
+            information in your feedback.
+          </p>
         </section>
 
         <section className="mb-8">

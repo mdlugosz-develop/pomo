@@ -15,11 +15,11 @@ npm run lint    # next lint (next/core-web-vitals + next/typescript)
 npx tsc --noEmit
 ```
 
-There is no test suite, and no environment variables are required.
+There is no test suite. The app runs without environment variables, but the feedback box needs `RESEND_API_KEY` and `FEEDBACK_TO_EMAIL` (optionally `FEEDBACK_FROM`) to send email; see `.env.example`.
 
 ## Architecture
 
-**Client-only app.** Nearly everything is a `'use client'` component. There are no API routes, server actions, database or middleware.
+**Client-only app.** Nearly everything is a `'use client'` component. The one exception is `app/api/feedback/route.ts`, which emails submissions from `components/feedback-dialog.tsx` (opened from the sidebar) through Resend's REST API. There are no other API routes, and no server actions, database or middleware.
 
 **Global layout and providers** (`app/layout.tsx`): every page renders inside `TimerProvider → WorkspaceProvider`. Nothing blocks rendering on the `localStorage` load, so the server HTML contains real page content (needed for SEO). The layout also holds a persistent `Sidebar` (navigation, workspace list and mini timer), the page content in `<main>`, and a persistent `TaskPanel` (the tasks of the selected workspace). Because these sit in the layout, the timer and task state survive route changes.
 
